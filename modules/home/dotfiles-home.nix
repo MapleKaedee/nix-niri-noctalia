@@ -19,7 +19,6 @@ in
    };
 
   home.file.".zshrc".source = linkConfig "zsh/.zshrc";
-  home.file.".claude/settings.json".source = linkConfig "claude-code/settings.json";
   xdg.configFile."fish".source = linkConfig "fish";
   xdg.configFile."kitty".source = linkConfig "kitty";
   xdg.configFile."fastfetch".source = linkConfig "fastfetch";
