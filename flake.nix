@@ -10,9 +10,17 @@
     niri.url = "github:sodiboo/niri-flake";
 
     noctalia.url = "github:noctalia-dev/noctalia-shell";
+
+    chaotic.url = "github:chaotic-cx/nyx";
+    chaotic.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, niri, noctalia, ... }:
+  nixConfig = {
+    extra-substituters = [ "https://nyx-cache.chaotic.cx/" ];
+    extra-trusted-public-keys = [ "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk=" ];
+  };
+
+  outputs = inputs@{ nixpkgs, home-manager, niri, noctalia, chaotic, ... }:
     let
       globals = rec {
         username = "kaede";
@@ -28,6 +36,7 @@
           ./configuration.nix
           niri.nixosModules.niri
           noctalia.nixosModules.default
+          chaotic.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

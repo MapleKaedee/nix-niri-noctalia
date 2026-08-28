@@ -12,4 +12,9 @@
     pulse.enable = true;
   };
 
+  services = {
+      asusd = {
+        enable = true;
+      };
+  };
 }
