@@ -20,6 +20,7 @@
     go
     rustc
     cargo
+    nodejs
     fastfetch
     gh
   ];
